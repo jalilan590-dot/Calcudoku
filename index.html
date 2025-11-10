@@ -83,10 +83,10 @@
             display: grid;
             border: 3px solid #2c3e50;
             margin-bottom: 20px;
+            margin-left: auto;
+            margin-right: auto;
         }
         .cell {
-            width: 60px;
-            height: 60px;
             box-sizing: border-box;
             display: flex;
             position: relative;
@@ -146,17 +146,183 @@
         .error {
             color: #e74c3c;
         }
-        .info-panel {
-            background-color: #f9f9f9;
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        #capture-area {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            max-width: 100%;
+        }
+        .export-btn {
+            background-color: #27ae60;
+            color: white;
+        }
+        .export-btn:hover {
+            background-color: #219653;
+        }
+        .debug-btn {
+            background-color: #7f8c8d;
+            color: white;
+            margin-top: 10px;
+        }
+        .debug-btn:hover {
+            background-color: #6c7a7a;
+        }
+        .verification-history {
+            background-color: #f8f9fa;
             border: 1px solid #ddd;
             border-radius: 5px;
-            padding: 15px;
+            padding: 10px;
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .verification-history h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #3498db;
+            font-size: 1em;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .verification-history p {
+            margin: 5px 0;
+        }
+        .verification-history .success {
+            color: #27ae60;
+        }
+        .verification-history .error {
+            color: #e74c3c;
+        }
+        /* Elemento para descarga */
+        #download-link {
+            display: none;
+        }
+        .solution-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: white;
+            z-index: 1000;
+            padding: 20px;
+            overflow: auto;
+            display: none;
+        }
+        .solution-header {
+            text-align: left;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        .solution-header h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .solution-info {
+            margin-bottom: 10px;
+        }
+        .solution-grid-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin: 30px 0;
+        }
+        .solution-grid {
+            display: grid;
+            border: 3px solid #2c3e50;
+            margin: 0 auto;
+        }
+        .solution-cell {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            position: relative;
+            box-sizing: border-box;
+            border: 1px solid #2c3e50;
+        }
+        .solution-cell.highlight {
+            background-color: #c8f7c5;
+        }
+        .solution-verification {
             margin-top: 20px;
-            max-width: 600px;
         }
-        .instructions {
-            line-height: 1.5;
+        .solution-verification h3 {
+            color: #3498db;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
         }
+        .verification-item {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .verification-item:before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            top: 0;
+        }
+        .verification-item.success:before {
+            color: #27ae60;
+        }
+        .verification-item.error:before {
+            color: #e74c3c;
+        }
+        .close-solution {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .solution-message {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .solution-message.success {
+            color: #27ae60;
+        }
+        .solution-message.error {
+            color: #e74c3c;
+        }
+        .download-solution {
+            display: block;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 20px auto;
+        }
+        .download-solution:hover {
+            background-color: #219653;
+        }
+        /* Number pad */
         .number-pad {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -193,108 +359,12 @@
         .delete-btn:hover {
             background-color: #c0392b;
         }
-        .annotation-btn {
-            background-color: #9b59b6;
-            color: white;
-            grid-column: span 2;
-            width: auto;
-        }
-        .annotation-btn:hover {
-            background-color: #8e44ad;
-        }
-        .annotation-btn.active {
-            background-color: #8e44ad;
-            box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
-        }
-        .thick-border-top {
-            border-top: 3px solid #2c3e50 !important;
-        }
-        .thick-border-bottom {
-            border-bottom: 3px solid #2c3e50 !important;
-        }
-        .thick-border-left {
-            border-left: 3px solid #2c3e50 !important;
-        }
-        .thick-border-right {
-            border-right: 3px solid #2c3e50 !important;
-        }
-        .timer-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 10px 0;
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        #capture-area {
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        .export-btn {
-            background-color: #27ae60;
-            color: white;
-        }
-        .export-btn:hover {
-            background-color: #219653;
-        }
-        .debug-btn {
-            background-color: #7f8c8d;
-            color: white;
-            margin-top: 10px;
-        }
-        .debug-btn:hover {
-            background-color: #6c7a7a;
-        }
-        .check-log {
-            font-size: 0.9em;
-            text-align: left;
-            max-height: 150px;
-            overflow-y: auto;
-            margin-top: 10px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-        }
-        /* Elemento para descarga */
-        #download-link {
-            display: none;
-        }
-        .activity-log {
-            background-color: #f8f9fa;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 10px;
-            margin-top: 15px;
-            max-height: 200px;
-            overflow-y: auto;
-            font-size: 0.9em;
-            color: #555;
-        }
-        .activity-log h3 {
-            margin-top: 0;
-            margin-bottom: 8px;
-            color: #3498db;
-            font-size: 1em;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 5px;
-        }
-        .activity-log p {
-            margin: 5px 0;
-        }
-        .activity-log .timestamp {
-            color: #7f8c8d;
-            font-size: 0.85em;
-            margin-right: 5px;
-        }
+        
         @media (max-width: 600px) {
             .cell {
-                width: 50px;
-                height: 50px;
-                font-size: 1.3em;
+                width: 45px !important;
+                height: 45px !important;
+                font-size: 1.2em;
             }
             .number-btn {
                 width: 40px;
@@ -308,6 +378,46 @@
                 width: 100%;
                 max-width: 200px;
             }
+            .cage-label {
+                font-size: 0.6em;
+            }
+        }
+        @media (max-width: 480px) {
+            .cell {
+                width: 35px !important;
+                height: 35px !important;
+                font-size: 1em;
+            }
+            .cage-label {
+                font-size: 0.5em;
+            }
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .solution-view, .solution-view * {
+                visibility: visible;
+            }
+            .solution-view {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                margin: 0;
+            }
+            .close-solution, .download-solution {
+                display: none;
+            }
+            /* Asegurar que todo el contenido se imprima correctamente */
+            .solution-grid {
+                page-break-inside: avoid;
+            }
+            .solution-verification {
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>
@@ -318,7 +428,6 @@
     <div class="user-container">
         <div class="center-logo">
             <h2>IES Serranía</h2>
-            <!-- Puedes añadir un logo aquí si lo deseas -->
             <p>Departamento de Matemáticas - STEAM 4.0</p>
         </div>
         <div class="user-form">
@@ -334,16 +443,17 @@
                 <option value="4">4x4</option>
                 <option value="5">5x5</option>
                 <option value="6" selected>6x6</option>
+                <option value="9">9x9</option>
             </select>
             <select id="difficulty">
                 <option value="easy">Fácil</option>
                 <option value="medium" selected>Medio</option>
                 <option value="hard">Difícil</option>
+                <option value="extreme">Extremo</option>
             </select>
             <button id="new-game">Nuevo Juego</button>
             <button id="annotate-btn">Anotar</button>
             <button id="check">Comprobar</button>
-            <button id="export-btn" class="export-btn">Exportar JPEG</button>
         </div>
         
         <div id="capture-area">
@@ -354,7 +464,6 @@
             <div class="game-container">
                 <div id="calcudoku" class="calcudoku"></div>
                 <div id="message" class="message"></div>
-                <div id="check-log" class="check-log" style="display: none;"></div>
             </div>
         </div>
         
@@ -363,38 +472,41 @@
             <!-- Los botones se generarán dinámicamente con JavaScript -->
         </div>
         
-        <!-- Registro de actividad -->
-        <div class="activity-log" id="activity-log">
-            <h3>Registro de Actividad</h3>
-            <div id="log-entries">
-                <!-- Las entradas de registro se generarán dinámicamente -->
-            </div>
-        </div>
-        
-        <div class="info-panel">
-            <h2>Instrucciones</h2>
-            <div class="instructions">
-                <p><strong>Reglas del Calcudoku:</strong></p>
-                <ul>
-                    <li>Rellena cada celda con un número del 1 al tamaño de la cuadrícula.</li>
-                    <li>Cada fila y columna debe contener cada número exactamente una vez (como en el Sudoku).</li>
-                    <li>Las celdas están agrupadas en "jaulas" de colores con una operación y un resultado.</li>
-                    <li>Por ejemplo, en una jaula "10+" los números deben sumar 10.</li>
-                </ul>
-                <p><strong>Operaciones:</strong></p>
-                <ul>
-                    <li><strong>+</strong> - Suma: Los números de la jaula deben sumar el valor indicado</li>
-                    <li><strong>×</strong> - Multiplicación: Los números de la jaula deben multiplicarse para dar el valor indicado</li>
-                    <li><strong>−</strong> - Resta: Para dos números, su diferencia (absoluta) debe ser el valor indicado</li>
-                    <li><strong>÷</strong> - División: Para dos números, su cociente debe ser el valor indicado</li>
-                    <li>Sin símbolo - Para jaulas de una celda, el número a colocar es el valor indicado</li>
-                </ul>
+        <!-- Historial de verificaciones -->
+        <div class="verification-history">
+            <h3>Historial de verificaciones:</h3>
+            <div id="verification-list">
+                <!-- Las entradas de verificación se generarán dinámicamente -->
             </div>
         </div>
     </div>
 
+    <!-- Ventana de solución -->
+    <div id="solution-view" class="solution-view">
+        <button id="close-solution" class="close-solution">X</button>
+        <div class="solution-header">
+            <h2 id="solution-title">IES Serranía - Calcudoku</h2>
+            <div class="solution-info" id="solution-info">
+                <!-- La información de la solución se generará dinámicamente -->
+            </div>
+        </div>
+        <div class="solution-grid-container">
+            <div id="solution-grid" class="solution-grid">
+                <!-- La cuadrícula de la solución se generará dinámicamente -->
+            </div>
+        </div>
+        <div id="solution-message" class="solution-message success"></div>
+        <div class="solution-verification">
+            <h3>Historial de verificaciones:</h3>
+            <div id="solution-verification-list">
+                <!-- El historial de verificaciones se generará dinámicamente -->
+            </div>
+        </div>
+        <button id="download-solution" class="download-solution">Descargar PNG</button>
+    </div>
+
     <!-- Link oculto para descarga -->
-    <a id="download-link" download="calcudoku.jpg"></a>
+    <a id="download-link" download="calcudoku.png"></a>
 
     <!-- Scripts -->
     <script>
@@ -411,10 +523,9 @@
             let startTime = null;
             let cellAnnotations = {};
             let debugMode = false;
-            let checkLogs = [];
             let prefilledCells = [];
             let username = '';
-            let activityLog = [];
+            let verificationHistory = [];
             const colors = [
                 "#FFD1DC", "#FFABAB", "#FFC3A0", "#FF677D",
                 "#D4F0F0", "#B2DFEE", "#A5DEE5", "#81D8D0",
@@ -434,16 +545,21 @@
             const annotateBtn = document.getElementById('annotate-btn');
             const numberPadEl = document.getElementById('number-pad');
             const timerEl = document.getElementById('timer');
-            const exportBtn = document.getElementById('export-btn');
             const captureArea = document.getElementById('capture-area');
-            const checkLogEl = document.getElementById('check-log');
-            const downloadLink = document.getElementById('download-link');
             const usernameInput = document.getElementById('username');
             const startGameBtn = document.getElementById('start-game');
             const gameSection = document.getElementById('game-section');
             const userContainer = document.querySelector('.user-container');
-            const activityLogEl = document.getElementById('activity-log');
-            const logEntriesEl = document.getElementById('log-entries');
+            const verificationList = document.getElementById('verification-list');
+            const solutionView = document.getElementById('solution-view');
+            const solutionTitle = document.getElementById('solution-title');
+            const solutionInfo = document.getElementById('solution-info');
+            const solutionGrid = document.getElementById('solution-grid');
+            const solutionMessage = document.getElementById('solution-message');
+            const solutionVerificationList = document.getElementById('solution-verification-list');
+            const closeSolutionBtn = document.getElementById('close-solution');
+            const downloadSolutionBtn = document.getElementById('download-solution');
+            const downloadLink = document.getElementById('download-link');
 
             // Iniciar juego después de introducir nombre
             startGameBtn.addEventListener('click', function() {
@@ -456,7 +572,6 @@
                 userContainer.style.display = 'none';
                 gameSection.style.display = 'block';
                 
-                addToActivityLog('Sesión iniciada por ' + username);
                 initGame();
             });
 
@@ -466,15 +581,16 @@
             annotateBtn.addEventListener('click', toggleAnnotationMode);
             sizeEl.addEventListener('change', function() {
                 size = parseInt(this.value);
-                addToActivityLog('Cambio de tamaño a ' + size + 'x' + size);
                 initGame();
             });
             difficultyEl.addEventListener('change', function() {
                 difficulty = this.value;
-                addToActivityLog('Cambio de dificultad a ' + difficulty);
                 initGame();
             });
-            exportBtn.addEventListener('click', exportToJpeg);
+            closeSolutionBtn.addEventListener('click', function() {
+                solutionView.style.display = 'none';
+            });
+            downloadSolutionBtn.addEventListener('click', captureAndDownloadPng);
             
             // Modo depuración
             document.addEventListener('keydown', function(e) {
@@ -488,56 +604,55 @@
                         solveBtn.addEventListener('click', showSolution);
                         document.querySelector('.controls').appendChild(solveBtn);
                         
-                        checkLogEl.style.display = 'block';
                         messageEl.textContent = 'Modo depuración activado';
                         messageEl.className = 'message';
-                        addToActivityLog('Modo depuración activado');
+                        addVerification('Modo depuración activado', 'debug');
                     } else {
                         const solveBtn = document.getElementById('solve-btn');
                         if (solveBtn) solveBtn.remove();
                         
-                        checkLogEl.style.display = 'none';
                         messageEl.textContent = 'Modo depuración desactivado';
                         messageEl.className = 'message';
-                        addToActivityLog('Modo depuración desactivado');
+                        addVerification('Modo depuración desactivado', 'debug');
                     }
                 }
             });
 
-            // Función para añadir entrada al registro de actividad
-            function addToActivityLog(message) {
+            // Función para añadir entrada al historial de verificación
+            function addVerification(message, status) {
                 const now = new Date();
-                const timestamp = now.toLocaleTimeString();
-                const logEntry = {
-                    timestamp: timestamp,
+                const timeElapsed = timerEl ? timerEl.textContent : '00:00';
+                const verificationEntry = {
+                    timestamp: now,
+                    timeElapsed: timeElapsed,
                     message: message,
-                    timeElapsed: timerEl ? timerEl.textContent : '00:00'
+                    status: status
                 };
                 
-                activityLog.push(logEntry);
+                verificationHistory.push(verificationEntry);
                 
                 // Actualizar UI
                 const entryElement = document.createElement('p');
-                entryElement.innerHTML = `<span class="timestamp">[${timestamp}]</span> ${message} (Tiempo: ${logEntry.timeElapsed})`;
-                logEntriesEl.appendChild(entryElement);
-                
-                // Auto-scroll al final
-                activityLogEl.scrollTop = activityLogEl.scrollHeight;
+                entryElement.className = status;
+                entryElement.textContent = `${verificationHistory.length}. ${timeElapsed} - ${message}`;
+                verificationList.appendChild(entryElement);
                 
                 // Guardar en localStorage
-                saveActivityLog();
+                saveVerificationHistory();
             }
             
-            // Guardar registro en localStorage
-            function saveActivityLog() {
+            // Guardar historial en localStorage
+            function saveVerificationHistory() {
                 const gameData = {
                     username: username,
                     date: new Date().toLocaleDateString(),
-                    activityLog: activityLog
+                    size: size,
+                    difficulty: difficulty,
+                    verificationHistory: verificationHistory
                 };
                 
                 try {
-                    localStorage.setItem('calcudoku_' + username + '_' + new Date().toLocaleDateString().replace(/\//g, '-'), JSON.stringify(gameData));
+                    localStorage.setItem('calcudoku_' + username + '_' + new Date().toISOString().replace(/:/g, '-'), JSON.stringify(gameData));
                 } catch (e) {
                     console.error("Error al guardar en localStorage:", e);
                 }
@@ -568,96 +683,73 @@
                 
                 if (annotationMode) {
                     annotateBtn.style.backgroundColor = '#8e44ad';
-                    addToActivityLog('Modo anotación activado');
                 } else {
                     annotateBtn.style.backgroundColor = '#9b59b6';
-                    addToActivityLog('Modo anotación desactivado');
                 }
             }
-            
-            // Función para exportar a JPEG
-            function exportToJpeg() {
-                messageEl.textContent = 'Generando imagen...';
-                messageEl.className = 'message';
-                addToActivityLog('Exportando imagen JPEG');
+
+            // Función para capturar y descargar PNG
+            function captureAndDownloadPng() {
+                // Crear un canvas
+                const canvas = document.createElement('canvas');
+                const width = 600;
+                const height = 800;
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
                 
-                try {
-                    // Crear canvas
-                    const canvas = document.createElement('canvas');
-                    canvas.width = captureArea.offsetWidth;
-                    canvas.height = captureArea.offsetHeight + 50; // Espacio adicional para el nombre
-                    const ctx = canvas.getContext('2d');
-                    
-                    // Fondo blanco
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    
-                    // Dibujar información del usuario
-                    ctx.font = 'bold 16px Arial';
-                    ctx.fillStyle = '#2c3e50';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('Nombre: ' + username, canvas.width/2, 25);
-                    
-                    // Dibujar título
-                    ctx.font = 'bold 20px Arial';
-                    ctx.fillText('Calcudoku ' + size + 'x' + size, canvas.width/2, 50);
-                    
-                    // Dibujar tiempo
-                    ctx.font = 'bold 16px Arial';
-                    ctx.fillText('Tiempo: ' + timerEl.textContent, canvas.width/2, 75);
-                    
-                    // Dibujar tablero (ajustado por desplazamiento vertical)
-                    drawBoardToCanvas(ctx, canvas.width, canvas.height, 25); // 25px de desplazamiento adicional
-                    
-                    // Convertir a imagen y descargar
-                    try {
-                        const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
-                        downloadLink.href = dataUrl;
-                        downloadLink.download = `Calcudoku_${username}_${size}x${size}_${difficulty}_${timerEl.textContent.replace(':', 'm')}s.jpg`;
-                        
-                        // Intentar varios métodos para forzar la descarga
-                        // 1. Método estándar
-                        downloadLink.click();
-                        
-                        // 2. Método alternativo con ventana emergente
-                        setTimeout(() => {
-                            const newWindow = window.open('');
-                            newWindow.document.write('<img src="' + dataUrl + '" alt="Calcudoku">');
-                            newWindow.document.write('<p>Haz clic derecho en la imagen y selecciona "Guardar imagen como..." para descargar</p>');
-                            newWindow.document.title = "Descargar Calcudoku";
-                        }, 1000);
-                        
-                        messageEl.textContent = 'Imagen generada. Si la descarga no comienza, haz clic en la imagen.';
-                        messageEl.className = 'message success';
-                        addToActivityLog('Imagen JPEG generada correctamente');
-                    } catch (e) {
-                        console.error("Error en conversión canvas:", e);
-                        messageEl.textContent = 'Error al convertir la imagen: ' + e.message;
-                        messageEl.className = 'message error';
-                        addToActivityLog('Error al generar imagen: ' + e.message);
-                    }
-                } catch (e) {
-                    console.error("Error general:", e);
-                    messageEl.textContent = 'Error al generar la imagen: ' + e.message;
-                    messageEl.className = 'message error';
-                    addToActivityLog('Error al generar imagen: ' + e.message);
-                }
-            }
-            
-            // Dibujar el tablero en el canvas
-            function drawBoardToCanvas(ctx, canvasWidth, canvasHeight, extraOffset = 0) {
-                // Calcular tamaño y posición del tablero
-                const boardPadding = 80 + extraOffset; // Espacio desde arriba para título y tiempo
-                const availableWidth = canvasWidth - 40; // 20px padding a cada lado
-                const availableHeight = canvasHeight - boardPadding - 20; // 20px padding abajo
+                // Fondo blanco
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, width, height);
                 
-                const gridSize = Math.min(availableWidth, availableHeight);
+                // Dibujar título
+                ctx.font = 'bold 24px Arial';
+                ctx.fillStyle = '#2c3e50';
+                ctx.textAlign = 'center';
+                ctx.fillText('IES Serranía - Calcudoku', width/2, 40);
+                
+                // Información de la solución
+                ctx.font = '16px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#2c3e50';
+                
+                const currentDate = new Date().toLocaleDateString();
+                const difficultyMap = {
+                    'easy': 'Fácil',
+                    'medium': 'Medio',
+                    'hard': 'Difícil',
+                    'extreme': 'Extremo'
+                };
+                
+                let yPos = 80;
+                const lineHeight = 30;
+                
+                ctx.fillText(`Estudiante: ${username}`, 50, yPos); yPos += lineHeight;
+                ctx.fillText(`Fecha: ${currentDate}`, 50, yPos); yPos += lineHeight;
+                ctx.fillText(`Tamaño: ${size}x${size}`, 50, yPos); yPos += lineHeight;
+                ctx.fillText(`Dificultad: ${difficultyMap[difficulty]}`, 50, yPos); yPos += lineHeight;
+                ctx.fillText(`Tiempo total: ${timerEl.textContent}`, 50, yPos); yPos += lineHeight;
+                
+                // Mensaje de solución
+                ctx.font = 'bold 20px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#27ae60';
+                yPos += 20;
+                ctx.fillText('¡Solución correcta!', width/2, yPos);
+                yPos += 40;
+                
+                // Dibujar la cuadrícula
+                const gridSize = Math.min(width - 100, 400);
                 const cellSize = gridSize / size;
+                const startX = (width - gridSize) / 2;
+                const startY = yPos;
                 
-                const startX = (canvasWidth - gridSize) / 2;
-                const startY = boardPadding;
+                // Borde exterior
+                ctx.strokeStyle = '#2c3e50';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(startX, startY, gridSize, gridSize);
                 
-                // Dibujar cada celda con su color de jaula
+                // Dibujar celdas
                 for (let row = 0; row < size; row++) {
                     for (let col = 0; col < size; col++) {
                         const x = startX + col * cellSize;
@@ -665,157 +757,195 @@
                         
                         // Buscar color de la jaula
                         let cageColor = '#ffffff';
-                        let cageOperation = '';
-                        let cageResult = '';
-                        let isFirstCell = false;
-                        
                         for (const cage of cages) {
                             if (cage.cells.some(([r, c]) => r === row && c === col)) {
                                 cageColor = cage.color;
-                                
-                                // Verificar si es la primera celda de la jaula
-                                if (cage.cells[0][0] === row && cage.cells[0][1] === col) {
-                                    cageOperation = cage.operation;
-                                    cageResult = cage.result;
-                                    isFirstCell = true;
-                                }
                                 break;
                             }
                         }
                         
-                        // Dibujar fondo de la celda
+                        // Dibujar fondo de celda
                         ctx.fillStyle = cageColor;
                         ctx.fillRect(x, y, cellSize, cellSize);
                         
-                        // Dibujar borde de la celda
+                        // Dibujar celda destacada (prefilled)
+                        if (prefilledCells.some(([r, c]) => r === row && c === col)) {
+                            ctx.fillStyle = 'rgba(200, 247, 197, 0.7)'; // Verde claro transparente
+                            ctx.fillRect(x, y, cellSize, cellSize);
+                        }
+                        
+                        // Borde de celda
                         ctx.strokeStyle = '#2c3e50';
                         ctx.lineWidth = 1;
                         ctx.strokeRect(x, y, cellSize, cellSize);
                         
-                        // Dibujar etiqueta de operación si es la primera celda
-                        if (isFirstCell) {
-                            ctx.font = '10px Arial';
-                            ctx.fillStyle = '#333333';
-                            ctx.textAlign = 'left';
-                            ctx.textBaseline = 'top';
-                            ctx.fillText(cageResult + cageOperation, x + 2, y + 2);
+                        // Etiqueta de jaula
+                        for (const cage of cages) {
+                            if (cage.cells[0][0] === row && cage.cells[0][1] === col) {
+                                ctx.font = 'bold 10px Arial';
+                                ctx.fillStyle = '#333';
+                                ctx.textAlign = 'left';
+                                ctx.textBaseline = 'top';
+                                ctx.fillText(cage.result + (cage.operation || ''), x + 2, y + 2);
+                                break;
+                            }
                         }
                         
-                        // Dibujar valor de la celda si existe
+                        // Valor de celda
+                        ctx.font = 'bold 18px Arial';
+                        ctx.fillStyle = prefilledCells.some(([r, c]) => r === row && c === col) ? '#777' : '#000';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
                         if (board[row] && board[row][col]) {
-                            const isPrefilled = prefilledCells.some(([r, c]) => r === row && c === col);
-                            const isAnnotation = cellAnnotations[`${row},${col}`];
-                            
-                            ctx.font = 'bold 20px Arial';
-                            
-                            if (isPrefilled) {
-                                ctx.fillStyle = '#777777'; // Gris para celdas prefijadas
-                            } else if (isAnnotation) {
-                                ctx.fillStyle = '#9b59b6'; // Violeta para anotaciones
-                            } else {
-                                ctx.fillStyle = '#000000'; // Negro normal
-                            }
-                            
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'middle';
                             ctx.fillText(board[row][col].toString(), x + cellSize/2, y + cellSize/2);
                         }
                     }
                 }
                 
-                // Dibujar bordes fuertes en el contorno del tablero
-                ctx.strokeStyle = '#2c3e50';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(startX, startY, gridSize, gridSize);
-            }
-
-            // Crear teclado numérico
-            function createNumberPad() {
-                numberPadEl.innerHTML = '';
+                // Historial de verificaciones
+                yPos = startY + gridSize + 40;
+                ctx.font = 'bold 18px Arial';
+                ctx.fillStyle = '#2c3e50';
+                ctx.textAlign = 'left';
+                ctx.fillText('Historial de verificaciones:', 50, yPos);
+                yPos += 30;
                 
-                // Botones numéricos
-                for (let i = 1; i <= size; i++) {
-                    const btn = document.createElement('button');
-                    btn.className = 'number-btn';
-                    btn.textContent = i;
-                    btn.addEventListener('click', function() {
-                        if (selectedCell) {
-                            const [row, col] = selectedCell;
-                            
-                            // Verificar si es una celda prefilled
-                            if (prefilledCells.some(([r, c]) => r === row && c === col)) {
-                                messageEl.textContent = 'Esta celda no se puede modificar';
-                                messageEl.className = 'message error';
-                                return;
-                            }
-                            
-                            const input = document.querySelector(`.cell-input[data-row="${row}"][data-col="${col}"]`);
-                            input.value = i;
-                            board[row][col] = i;
-                            
-                            if (annotationMode) {
-                                input.classList.add('annotation');
-                                cellAnnotations[`${row},${col}`] = true;
-                            } else {
-                                input.classList.remove('annotation');
-                                delete cellAnnotations[`${row},${col}`];
-                            }
-                            
-                            // Registrar acción
-                            if (annotationMode) {
-                                addToActivityLog(`Anotación ${i} en celda [${row+1},${col+1}]`);
-                            } else {
-                                addToActivityLog(`Número ${i} colocado en celda [${row+1},${col+1}]`);
-                            }
-                        }
-                    });
-                    numberPadEl.appendChild(btn);
+                ctx.font = '16px Arial';
+                for (let i = 0; i < Math.min(8, verificationHistory.length); i++) {
+                    const entry = verificationHistory[i];
+                    ctx.fillStyle = entry.status === 'success' ? '#27ae60' : '#e74c3c';
+                    ctx.fillText(`${i+1}. ${entry.timeElapsed} - ${entry.message}`, 60, yPos);
+                    yPos += 24;
                 }
                 
-                // Botón borrar
-                const deleteBtn = document.createElement('button');
-                deleteBtn.className = 'number-btn delete-btn';
-                deleteBtn.textContent = '⌫';
-                deleteBtn.addEventListener('click', function() {
-                    if (selectedCell) {
-                        const [row, col] = selectedCell;
-                        
-                        // Verificar si es una celda prefilled
-                        if (prefilledCells.some(([r, c]) => r === row && c === col)) {
-                            messageEl.textContent = 'Esta celda no se puede modificar';
-                            messageEl.className = 'message error';
-                            return;
-                        }
-                        
-                        const input = document.querySelector(`.cell-input[data-row="${row}"][data-col="${col}"]`);
-                        input.value = '';
-                        input.classList.remove('annotation');
-                        delete cellAnnotations[`${row},${col}`];
-                        board[row][col] = 0;
-                        
-                        addToActivityLog(`Borrado valor en celda [${row+1},${col+1}]`);
-                    }
-                });
-                numberPadEl.appendChild(deleteBtn);
+                // Descargar imagen
+                try {
+                    const dataUrl = canvas.toDataURL('image/png');
+                    downloadLink.href = dataUrl;
+                    downloadLink.download = `Calcudoku_${username}_${size}x${size}_${difficulty}_${timerEl.textContent.replace(':', 'm')}s.png`;
+                    downloadLink.click();
+                    
+                    addVerification('Imagen PNG generada correctamente', 'success');
+                } catch (e) {
+                    console.error("Error al generar la imagen:", e);
+                    addVerification('Error al generar la imagen PNG', 'error');
+                }
             }
 
+            // Mostrar la vista de solución
+            function showSolutionView(isSuccess) {
+                // Configurar título
+                solutionTitle.textContent = `IES Serranía - Calcudoku`;
+                
+                // Información de la solución
+                const currentDate = new Date().toLocaleDateString();
+                const difficultyMap = {
+                    'easy': 'Fácil',
+                    'medium': 'Medio',
+                    'hard': 'Difícil',
+                    'extreme': 'Extremo'
+                };
+                
+                solutionInfo.innerHTML = `
+                    <p>Estudiante: ${username}</p>
+                    <p>Fecha: ${currentDate}</p>
+                    <p>Tamaño: ${size}x${size}</p>
+                    <p>Dificultad: ${difficultyMap[difficulty]}</p>
+                    <p>Tiempo total: ${timerEl.textContent}</p>
+                `;
+                
+                // Configurar cuadrícula
+                solutionGrid.innerHTML = '';
+                solutionGrid.style.gridTemplateColumns = `repeat(${size}, 45px)`;
+                
+                // Tamaño de celda ajustado según tamaño de cuadrícula
+                let cellSize = size <= 6 ? '45px' : '35px';
+                let fontSize = size <= 6 ? '1.2em' : '1em';
+                let labelFontSize = size <= 6 ? '0.6em' : '0.5em';
+                
+                // Crear celdas para el grid
+                for (let row = 0; row < size; row++) {
+                    for (let col = 0; col < size; col++) {
+                        const cell = document.createElement('div');
+                        cell.className = 'solution-cell';
+                        cell.style.width = cellSize;
+                        cell.style.height = cellSize;
+                        cell.style.fontSize = fontSize;
+                        
+                        // Buscar color de la jaula
+                        for (const cage of cages) {
+                            if (cage.cells.some(([r, c]) => r === row && c === col)) {
+                                cell.style.backgroundColor = cage.color;
+                                break;
+                            }
+                        }
+                        
+                        // Verificar si es una celda destacada (prefilled)
+                        if (prefilledCells.some(([r, c]) => r === row && c === col)) {
+                            cell.classList.add('highlight');
+                        }
+                        
+                        // Añadir valor
+                        cell.textContent = board[row][col];
+                        
+                        // Añadir etiqueta de operación si es primera celda de jaula
+                        for (const cage of cages) {
+                            if (cage.cells[0][0] === row && cage.cells[0][1] === col) {
+                                const label = document.createElement('div');
+                                label.className = 'cage-label';
+                                label.textContent = cage.result + (cage.operation || '');
+                                label.style.fontSize = labelFontSize;
+                                label.style.position = 'absolute';
+                                label.style.top = '2px';
+                                label.style.left = '2px';
+                                cell.appendChild(label);
+                                break;
+                            }
+                        }
+                        
+                        solutionGrid.appendChild(cell);
+                    }
+                }
+                
+                // Mensaje de solución
+                if (isSuccess) {
+                    solutionMessage.textContent = '¡Solución correcta!';
+                    solutionMessage.className = 'solution-message success';
+                } else {
+                    solutionMessage.textContent = 'Solución incompleta';
+                    solutionMessage.className = 'solution-message error';
+                }
+                
+                // Historial de verificaciones
+                solutionVerificationList.innerHTML = '';
+                verificationHistory.forEach((entry, index) => {
+                    const item = document.createElement('div');
+                    item.className = `verification-item ${entry.status}`;
+                    item.textContent = `${index + 1}. ${entry.timeElapsed} - ${entry.message}`;
+                    solutionVerificationList.appendChild(item);
+                });
+                
+                // Mostrar vista
+                solutionView.style.display = 'block';
+            }
+            
             // Iniciar el juego
             function initGame() {
                 messageEl.textContent = 'Generando puzzle...';
                 messageEl.className = 'message';
                 
+                // Reiniciar variables
+                board = Array(size).fill().map(() => Array(size).fill(0));
+                cellAnnotations = {};
+                prefilledCells = [];
+                verificationHistory = [];
+                verificationList.innerHTML = '';
+                startTimer();
+                annotationMode = false;
+                annotateBtn.style.backgroundColor = '#9b59b6'; // Resetear el botón de anotación
+                
                 // Retrasamos para permitir que se muestre el mensaje
                 setTimeout(() => {
-                    // Reiniciar variables
-                    board = Array(size).fill().map(() => Array(size).fill(0));
-                    cellAnnotations = {};
-                    prefilledCells = [];
-                    startTimer();
-                    annotationMode = false;
-                    annotateBtn.style.backgroundColor = '#9b59b6'; // Resetear el botón de anotación
-                    checkLogs = [];
-                    checkLogEl.innerHTML = '';
-                    
                     // 1. Generar solución
                     solution = generateSolution();
                     
@@ -832,7 +962,15 @@
                     messageEl.textContent = '';
                     messageEl.className = 'message';
                     
-                    addToActivityLog(`Nuevo juego iniciado: ${size}x${size}, dificultad ${difficulty}`);
+                    // Registrar inicio
+                    const difficultyMap = {
+                        'easy': 'Fácil',
+                        'medium': 'Medio',
+                        'hard': 'Difícil',
+                        'extreme': 'Extremo'
+                    };
+                    
+                    addVerification(`Nuevo juego: ${size}x${size}, dificultad ${difficultyMap[difficulty]}`, 'success');
                 }, 100);
             }
 
@@ -881,10 +1019,16 @@
                         maxCageSize = 3;
                         break;
                     case 'hard':
+                    case 'extreme':
                         maxCageSize = 4;
                         break;
                     default:
                         maxCageSize = 3;
+                }
+                
+                // Para 9x9, reducir el tamaño máximo para mejor jugabilidad
+                if (size === 9) {
+                    maxCageSize = Math.min(maxCageSize, 3);
                 }
                 
                 // Iterar hasta que todas las celdas estén asignadas
@@ -918,6 +1062,7 @@
                             targetSize = 1 + Math.floor(Math.random() * 3);
                             break;
                         case 'hard':
+                        case 'extreme':
                             targetSize = Math.random() < 0.2 ? 
                                 1 : 
                                 2 + Math.floor(Math.random() * (maxCageSize - 1));
@@ -1078,7 +1223,6 @@
                     }
                 } else {
                     // Para jaulas más grandes, usar suma o multiplicación
-                    
                     // Suma
                     const sum = values.reduce((a, b) => a + b, 0);
                     operations.push({
@@ -1094,6 +1238,47 @@
                             result: product
                         });
                     }
+                    
+                    // En el modo extremo, para jaulas de 3 o más celdas,
+                    // crear operaciones combinadas
+                    if (difficulty === 'extreme' && cageCells.length >= 3 && Math.random() < 0.7) {
+                        // Partimos los valores en dos grupos
+                        const midPoint = Math.floor(values.length / 2);
+                        const group1 = values.slice(0, midPoint);
+                        const group2 = values.slice(midPoint);
+                        
+                        // Posibles combinaciones
+                        const combinations = [];
+                        
+                        // Suma + Multiplicación
+                        if (group1.length > 0 && group2.length > 0) {
+                            const sum1 = group1.reduce((a, b) => a + b, 0);
+                            const prod2 = group2.reduce((a, b) => a * b, 1);
+                            const result = sum1 + prod2;
+                            if (result <= 100) {
+                                combinations.push({
+                                    operation: '+×',
+                                    result: result
+                                });
+                            }
+                            
+                            // También prueba con la multiplicación primero
+                            const prod1 = group1.reduce((a, b) => a * b, 1);
+                            const sum2 = group2.reduce((a, b) => a + b, 0);
+                            const resultAlt = prod1 * sum2;
+                            if (resultAlt <= 100) {
+                                combinations.push({
+                                    operation: '×+',
+                                    result: resultAlt
+                                });
+                            }
+                        }
+                        
+                        // Si tenemos combinaciones, elegir una
+                        if (combinations.length > 0) {
+                            return combinations[Math.floor(Math.random() * combinations.length)];
+                        }
+                    }
                 }
                 
                 // Seleccionar operación aleatoria
@@ -1103,7 +1288,28 @@
             // Renderizar tablero
             function renderBoard() {
                 calcudokuEl.innerHTML = '';
-                calcudokuEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+                
+                // Ajustar tamaño de celda según tamaño de la cuadrícula
+                let cellSize;
+                let fontSize;
+                let labelFontSize;
+                
+                if (size <= 6) {
+                    cellSize = 60;
+                    fontSize = 1.5;
+                    labelFontSize = 0.7;
+                } else if (size === 9) {
+                    cellSize = 42;
+                    fontSize = 1.2;
+                    labelFontSize = 0.6;
+                } else {
+                    cellSize = 50;
+                    fontSize = 1.3;
+                    labelFontSize = 0.65;
+                }
+                
+                // Configurar grid
+                calcudokuEl.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
                 
                 // Crear celdas
                 for (let row = 0; row < size; row++) {
@@ -1112,6 +1318,8 @@
                         cell.className = 'cell';
                         cell.dataset.row = row;
                         cell.dataset.col = col;
+                        cell.style.width = cellSize + 'px';
+                        cell.style.height = cellSize + 'px';
                         
                         // Bordes gruesos para cuadrícula
                         if (row === 0) cell.classList.add('thick-border-top');
@@ -1127,6 +1335,7 @@
                         input.maxLength = 1;
                         input.dataset.row = row;
                         input.dataset.col = col;
+                        input.style.fontSize = fontSize + 'em';
                         
                         // Pre-rellenar valor para celdas fijas
                         const isPrefilled = prefilledCells.some(([r, c]) => r === row && c === col);
@@ -1145,8 +1354,6 @@
                             
                             selectedCell = [row, col];
                             cell.style.boxShadow = 'inset 0 0 0 4px rgba(52, 152, 219, 0.7)';
-                            
-                            addToActivityLog(`Celda seleccionada: [${row+1},${col+1}]`);
                         });
                         
                         cell.appendChild(input);
@@ -1166,6 +1373,7 @@
                     const label = document.createElement('div');
                     label.className = 'cage-label';
                     label.textContent = cage.result + (cage.operation || '');
+                    label.style.fontSize = labelFontSize + 'em';
                     firstCell.appendChild(label);
                     
                     // Color de fondo
@@ -1213,34 +1421,95 @@
                 }
             }
 
-            // Comprobar solución
-            function checkSolution() {
-                // Registrar tiempo
-                const currentTime = timerEl.textContent;
-                const now = new Date();
-                const formattedTime = now.toLocaleTimeString();
-                const checkLogEntry = `${formattedTime} - Comprobado a los ${currentTime}`;
-                checkLogs.push(checkLogEntry);
+            // Crear teclado numérico
+            function createNumberPad() {
+                numberPadEl.innerHTML = '';
                 
-                if (debugMode) {
-                    checkLogEl.innerHTML = checkLogs.join('<br>');
+                // Calcular número de columnas para el teclado
+                let columns = size <= 6 ? 4 : 5;
+                numberPadEl.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+                
+                // Botones numéricos
+                for (let i = 1; i <= size; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'number-btn';
+                    btn.textContent = i;
+                    btn.addEventListener('click', function() {
+                        if (selectedCell) {
+                            const [row, col] = selectedCell;
+                            
+                            // Verificar si es una celda prefilled
+                            if (prefilledCells.some(([r, c]) => r === row && c === col)) {
+                                messageEl.textContent = 'Esta celda no se puede modificar';
+                                messageEl.className = 'message error';
+                                return;
+                            }
+                            
+                            const input = document.querySelector(`.cell-input[data-row="${row}"][data-col="${col}"]`);
+                            input.value = i;
+                            board[row][col] = i;
+                            
+                            if (annotationMode) {
+                                input.classList.add('annotation');
+                                cellAnnotations[`${row},${col}`] = true;
+                            } else {
+                                input.classList.remove('annotation');
+                                delete cellAnnotations[`${row},${col}`];
+                            }
+                        }
+                    });
+                    numberPadEl.appendChild(btn);
                 }
                 
-                addToActivityLog(`Comprobando solución (Tiempo: ${currentTime})`);
+                // Botón borrar
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'number-btn delete-btn';
+                deleteBtn.textContent = '⌫';
+                deleteBtn.addEventListener('click', function() {
+                    if (selectedCell) {
+                        const [row, col] = selectedCell;
+                        
+                        // Verificar si es una celda prefilled
+                        if (prefilledCells.some(([r, c]) => r === row && c === col)) {
+                            messageEl.textContent = 'Esta celda no se puede modificar';
+                            messageEl.className = 'message error';
+                            return;
+                        }
+                        
+                        const input = document.querySelector(`.cell-input[data-row="${row}"][data-col="${col}"]`);
+                        input.value = '';
+                        input.classList.remove('annotation');
+                        delete cellAnnotations[`${row},${col}`];
+                        board[row][col] = 0;
+                    }
+                });
+                numberPadEl.appendChild(deleteBtn);
+            }
+
+            // Comprobar solución
+            function checkSolution() {
+                // Contar celdas vacías
+                let emptyCount = 0;
+                let errorsFound = 0;
                 
-                // Verificar si hay celdas vacías
                 for (let row = 0; row < size; row++) {
                     for (let col = 0; col < size; col++) {
                         if (board[row][col] === 0) {
-                            messageEl.textContent = '¡Completa todas las celdas primero!';
-                            messageEl.className = 'message error';
-                            addToActivityLog('Comprobación fallida: Celdas incompletas');
-                            return;
+                            emptyCount++;
                         }
                     }
                 }
                 
+                // Verificar si hay celdas vacías
+                if (emptyCount > 0) {
+                    messageEl.textContent = `¡Completa todas las celdas primero! Faltan ${emptyCount} celdas.`;
+                    messageEl.className = 'message error';
+                    addVerification(`Comprobación con ${emptyCount} celdas vacías`, 'error');
+                    return;
+                }
+                
                 // Verificar filas y columnas (reglas Sudoku)
+                let rowColError = false;
                 for (let i = 0; i < size; i++) {
                     const rowNumbers = new Set();
                     const colNumbers = new Set();
@@ -1251,14 +1520,20 @@
                     }
                     
                     if (rowNumbers.size !== size || colNumbers.size !== size) {
-                        messageEl.textContent = 'Hay números repetidos en filas o columnas.';
-                        messageEl.className = 'message error';
-                        addToActivityLog('Comprobación fallida: Números repetidos en filas o columnas');
-                        return;
+                        rowColError = true;
+                        errorsFound++;
                     }
                 }
                 
+                if (rowColError) {
+                    messageEl.textContent = 'Hay números repetidos en filas o columnas.';
+                    messageEl.className = 'message error';
+                    addVerification('Comprobación con números repetidos en filas o columnas', 'error');
+                    return;
+                }
+                
                 // Verificar jaulas
+                let cageError = false;
                 for (const cage of cages) {
                     const values = cage.cells.map(([row, col]) => board[row][col]);
                     let result;
@@ -1292,16 +1567,44 @@
                                 result = -1;
                             }
                             break;
+                        // Operaciones combinadas para modo extremo
+                        case '+×':
+                            // Divide los valores en dos grupos
+                            const midPoint1 = Math.floor(values.length / 2);
+                            const group1a = values.slice(0, midPoint1);
+                            const group1b = values.slice(midPoint1);
+                            
+                            // Suma del primer grupo + Producto del segundo grupo
+                            const sum1 = group1a.reduce((a, b) => a + b, 0);
+                            const prod1 = group1b.reduce((a, b) => a * b, 1);
+                            result = sum1 + prod1;
+                            break;
+                        case '×+':
+                            // Divide los valores en dos grupos
+                            const midPoint2 = Math.floor(values.length / 2);
+                            const group2a = values.slice(0, midPoint2);
+                            const group2b = values.slice(midPoint2);
+                            
+                            // Producto del primer grupo * Suma del segundo grupo
+                            const prod2 = group2a.reduce((a, b) => a * b, 1);
+                            const sum2 = group2b.reduce((a, b) => a + b, 0);
+                            result = prod2 * sum2;
+                            break;
                         default:
                             result = values[0];
                     }
                     
                     if (Math.abs(result - cage.result) > 0.0001) {
-                        messageEl.textContent = 'Hay errores en las operaciones de las jaulas.';
-                        messageEl.className = 'message error';
-                        addToActivityLog('Comprobación fallida: Errores en operaciones de jaulas');
-                        return;
+                        cageError = true;
+                        errorsFound++;
                     }
+                }
+                
+                if (cageError) {
+                    messageEl.textContent = 'Hay errores en las operaciones de las jaulas.';
+                    messageEl.className = 'message error';
+                    addVerification(`Comprobación con ${errorsFound} errores en jaulas`, 'error');
+                    return;
                 }
                 
                 // Verificar anotaciones
@@ -1309,14 +1612,22 @@
                 if (hasAnnotations) {
                     messageEl.textContent = '¡Correcto! Pero hay anotaciones. Cámbialas a negro para completar.';
                     messageEl.className = 'message success';
-                    addToActivityLog('Comprobación parcial: Correcta con anotaciones');
+                    addVerification('Solución correcta pero con anotaciones', 'success');
                     return;
                 }
                 
                 // Solución correcta
                 messageEl.textContent = '¡Felicidades! Has resuelto el Calcudoku.';
                 messageEl.className = 'message success';
-                addToActivityLog('¡ÉXITO! Calcudoku resuelto correctamente');
+                addVerification('¡Solución correcta!', 'success');
+                
+                // Detener cronómetro
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+                
+                // Mostrar vista de solución automáticamente
+                showSolutionView(true);
                 
                 // Registrar completación
                 const completionData = {
@@ -1326,7 +1637,7 @@
                     size: size,
                     difficulty: difficulty,
                     elapsedTime: timerEl.textContent,
-                    activityLog: activityLog
+                    verificationHistory: verificationHistory
                 };
                 
                 try {
@@ -1337,11 +1648,6 @@
                     );
                 } catch (e) {
                     console.error("Error al guardar datos de completación:", e);
-                }
-                
-                // Detener cronómetro
-                if (timerInterval) {
-                    clearInterval(timerInterval);
                 }
             }
 
@@ -1363,7 +1669,10 @@
                 cellAnnotations = {};
                 messageEl.textContent = 'Solución mostrada (modo depuración)';
                 messageEl.className = 'message';
-                addToActivityLog('Modo depuración: Solución mostrada');
+                addVerification('Solución mostrada (modo depuración)', 'debug');
+                
+                // Mostrar vista de solución
+                showSolutionView(false);
             }
 
             // Mezclar array
@@ -1417,11 +1726,9 @@
                             if (annotationMode) {
                                 input.classList.add('annotation');
                                 cellAnnotations[`${row},${col}`] = true;
-                                addToActivityLog(`Tecla: Anotación ${num} en celda [${row+1},${col+1}]`);
                             } else {
                                 input.classList.remove('annotation');
                                 delete cellAnnotations[`${row},${col}`];
-                                addToActivityLog(`Tecla: Número ${num} colocado en celda [${row+1},${col+1}]`);
                             }
                             
                             // Mover a siguiente celda
