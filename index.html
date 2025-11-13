@@ -35,6 +35,7 @@
             align-items: center;
             gap: 10px;
             margin: 15px 0;
+            flex-wrap: wrap;
         }
         .user-form input {
             padding: 8px 12px;
@@ -73,6 +74,22 @@
         }
         button:hover {
             background-color: #2980b9;
+        }
+        .danger-btn {
+            background-color: #e74c3c;
+        }
+        .danger-btn:hover {
+            background-color: #c0392b;
+        }
+        .annotation-btn {
+            background-color: #9b59b6;
+        }
+        .annotation-btn:hover {
+            background-color: #8e44ad;
+        }
+        .annotation-btn.active {
+            background-color: #8e44ad;
+            box-shadow: 0 0 5px #8e44ad;
         }
         .game-container {
             display: flex;
@@ -145,6 +162,9 @@
         }
         .error {
             color: #e74c3c;
+        }
+        .info {
+            color: #3498db;
         }
         .timer-container {
             display: flex;
@@ -360,15 +380,30 @@
             background-color: #c0392b;
         }
         
+        /* Estilos para dispositivos móviles */
         @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .calcudoku {
+                border: 2px solid #2c3e50;
+            }
             .cell {
-                width: 45px !important;
-                height: 45px !important;
-                font-size: 1.2em;
+                width: 40px !important;
+                height: 40px !important;
+                font-size: 1em !important;
+                /* Asegurarse de que las celdas no tengan espacio entre ellas */
+                margin: 0;
+                padding: 0;
+                border: 1px solid #2c3e50;
+            }
+            .cell-input {
+                font-size: 1em !important;
             }
             .number-btn {
-                width: 40px;
-                height: 40px;
+                width: 36px;
+                height: 36px;
+                font-size: 1.2em;
             }
             .controls {
                 flex-direction: column;
@@ -377,21 +412,29 @@
             select, button {
                 width: 100%;
                 max-width: 200px;
+                margin-bottom: 5px;
             }
             .cage-label {
-                font-size: 0.6em;
+                font-size: 0.5em !important;
+                top: 1px;
+                left: 2px;
             }
         }
-        @media (max-width: 480px) {
+        
+        @media (max-width: 400px) {
             .cell {
-                width: 35px !important;
-                height: 35px !important;
-                font-size: 1em;
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 0.9em !important;
+            }
+            .cell-input {
+                font-size: 0.9em !important;
             }
             .cage-label {
-                font-size: 0.5em;
+                font-size: 0.4em !important;
             }
         }
+        
         @media print {
             body * {
                 visibility: hidden;
@@ -433,7 +476,7 @@
         <div class="user-form">
             <label for="username">Nombre:</label>
             <input type="text" id="username" placeholder="Introduce tu nombre">
-            <button id="start-game">Comenzar</button>
+            <button id="start-game" type="button">Comenzar</button>
         </div>
     </div>
     
@@ -451,9 +494,11 @@
                 <option value="hard">Difícil</option>
                 <option value="extreme">Extremo</option>
             </select>
-            <button id="new-game">Nuevo Juego</button>
-            <button id="annotate-btn">Anotar</button>
-            <button id="check">Comprobar</button>
+            <button id="new-game" type="button">Nuevo Juego</button>
+            <button id="annotate-btn" type="button" class="annotation-btn">Anotar</button>
+            <button id="check" type="button">Comprobar</button>
+            <button id="clear-all" type="button" class="danger-btn">Borrar Todo</button>
+            <button id="clear-annotations" type="button" class="annotation-btn">Borrar Anotaciones</button>
         </div>
         
         <div id="capture-area">
@@ -483,7 +528,7 @@
 
     <!-- Ventana de solución -->
     <div id="solution-view" class="solution-view">
-        <button id="close-solution" class="close-solution">X</button>
+        <button id="close-solution" type="button" class="close-solution">X</button>
         <div class="solution-header">
             <h2 id="solution-title">IES Serranía - Calcudoku</h2>
             <div class="solution-info" id="solution-info">
@@ -502,7 +547,7 @@
                 <!-- El historial de verificaciones se generará dinámicamente -->
             </div>
         </div>
-        <button id="download-solution" class="download-solution">Descargar PNG</button>
+        <button id="download-solution" type="button" class="download-solution">Descargar PNG</button>
     </div>
 
     <!-- Link oculto para descarga -->
@@ -543,6 +588,8 @@
             const newGameBtn = document.getElementById('new-game');
             const checkBtn = document.getElementById('check');
             const annotateBtn = document.getElementById('annotate-btn');
+            const clearAllBtn = document.getElementById('clear-all');
+            const clearAnnotationsBtn = document.getElementById('clear-annotations');
             const numberPadEl = document.getElementById('number-pad');
             const timerEl = document.getElementById('timer');
             const captureArea = document.getElementById('capture-area');
@@ -562,7 +609,8 @@
             const downloadLink = document.getElementById('download-link');
 
             // Iniciar juego después de introducir nombre
-            startGameBtn.addEventListener('click', function() {
+            startGameBtn.addEventListener('click', function(e) {
+                e.preventDefault();
                 username = usernameInput.value.trim();
                 if (!username) {
                     alert('Por favor, introduce tu nombre para comenzar.');
@@ -575,22 +623,63 @@
                 initGame();
             });
 
-            // Event listeners
-            newGameBtn.addEventListener('click', initGame);
-            checkBtn.addEventListener('click', checkSolution);
-            annotateBtn.addEventListener('click', toggleAnnotationMode);
+            // Event listeners con preventDefault explícito
+            newGameBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Botón Nuevo Juego clickeado');
+                initGame();
+            });
+            
+            checkBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Botón Comprobar clickeado');
+                checkSolution();
+            });
+            
+            annotateBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Botón Anotar clickeado');
+                toggleAnnotationMode();
+            });
+            
+            clearAllBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Botón Borrar Todo clickeado');
+                clearAllCells();
+            });
+            
+            clearAnnotationsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Botón Borrar Anotaciones clickeado');
+                clearAllAnnotations();
+            });
+            
             sizeEl.addEventListener('change', function() {
                 size = parseInt(this.value);
                 initGame();
             });
+            
             difficultyEl.addEventListener('change', function() {
                 difficulty = this.value;
                 initGame();
             });
-            closeSolutionBtn.addEventListener('click', function() {
+            
+            closeSolutionBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 solutionView.style.display = 'none';
             });
-            downloadSolutionBtn.addEventListener('click', captureAndDownloadPng);
+            
+            downloadSolutionBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                captureAndDownloadPng();
+            });
             
             // Modo depuración
             document.addEventListener('keydown', function(e) {
@@ -600,8 +689,13 @@
                         const solveBtn = document.createElement('button');
                         solveBtn.id = 'solve-btn';
                         solveBtn.className = 'debug-btn';
+                        solveBtn.type = 'button';
                         solveBtn.textContent = 'Ver Solución';
-                        solveBtn.addEventListener('click', showSolution);
+                        solveBtn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            showSolution();
+                        });
                         document.querySelector('.controls').appendChild(solveBtn);
                         
                         messageEl.textContent = 'Modo depuración activado';
@@ -617,6 +711,99 @@
                     }
                 }
             });
+
+            // Función para borrar todas las celdas (excepto las prefijadas)
+            function clearAllCells() {
+                console.log('Ejecutando clearAllCells()');
+                console.log('Celdas prefijadas:', prefilledCells);
+                
+                let count = 0;
+                
+                // Enfoque directo: iterar por todas las celdas del tablero
+                for (let row = 0; row < size; row++) {
+                    for (let col = 0; col < size; col++) {
+                        // Verificar si es una celda prefilled
+                        const isPrefilled = prefilledCells.some(([r, c]) => r === row && c === col);
+                        
+                        if (!isPrefilled && board[row][col] !== 0) {
+                            console.log(`Borrando celda [${row},${col}] con valor ${board[row][col]}`);
+                            
+                            // Buscar el input correspondiente
+                            const input = document.querySelector(`.cell-input[data-row="${row}"][data-col="${col}"]`);
+                            
+                            if (input) {
+                                input.value = '';
+                                input.classList.remove('annotation');
+                                console.log(`Input encontrado y limpiado para [${row},${col}]`);
+                            } else {
+                                console.error(`No se encontró input para [${row},${col}]`);
+                            }
+                            
+                            // Actualizar el tablero interno
+                            board[row][col] = 0;
+                            
+                            // Eliminar de anotaciones si existe
+                            delete cellAnnotations[`${row},${col}`];
+                            
+                            count++;
+                        }
+                    }
+                }
+                
+                console.log(`Total de celdas borradas: ${count}`);
+                
+                // Mensaje
+                if (count > 0) {
+                    messageEl.textContent = `Se han borrado ${count} celdas.`;
+                    addVerification(`${count} celdas borradas`, 'info');
+                } else {
+                    messageEl.textContent = 'No había celdas para borrar.';
+                }
+                
+                messageEl.className = 'message info';
+                
+                console.log('clearAllCells() completada exitosamente');
+            }
+            
+            // Función para borrar todas las anotaciones
+            function clearAllAnnotations() {
+                console.log('Ejecutando clearAllAnnotations()');
+                
+                let count = 0;
+                
+                // Encontrar todas las celdas con clase 'annotation'
+                const annotatedInputs = document.querySelectorAll('.cell-input.annotation');
+                console.log(`Encontrados ${annotatedInputs.length} inputs con anotaciones`);
+                
+                // Borrar cada una
+                annotatedInputs.forEach(input => {
+                    const row = parseInt(input.dataset.row);
+                    const col = parseInt(input.dataset.col);
+                    
+                    console.log(`Borrando anotación en celda [${row},${col}]`);
+                    
+                    // Limpiar la celda
+                    input.value = '';
+                    input.classList.remove('annotation');
+                    board[row][col] = 0;
+                    count++;
+                    
+                    // Eliminar del registro de anotaciones
+                    delete cellAnnotations[`${row},${col}`];
+                });
+                
+                // Mensaje para el usuario
+                if (count > 0) {
+                    messageEl.textContent = `Se han borrado ${count} anotaciones.`;
+                    addVerification(`${count} anotaciones borradas`, 'info');
+                } else {
+                    messageEl.textContent = 'No hay anotaciones para borrar.';
+                }
+                
+                messageEl.className = 'message info';
+                
+                console.log('clearAllAnnotations() completada');
+            }
 
             // Función para añadir entrada al historial de verificación
             function addVerification(message, status) {
@@ -682,9 +869,13 @@
                 annotationMode = !annotationMode;
                 
                 if (annotationMode) {
-                    annotateBtn.style.backgroundColor = '#8e44ad';
+                    annotateBtn.classList.add('active');
+                    messageEl.textContent = 'Modo anotación activado';
+                    messageEl.className = 'message info';
                 } else {
-                    annotateBtn.style.backgroundColor = '#9b59b6';
+                    annotateBtn.classList.remove('active');
+                    messageEl.textContent = 'Modo anotación desactivado';
+                    messageEl.className = 'message info';
                 }
             }
 
@@ -931,8 +1122,10 @@
             
             // Iniciar el juego
             function initGame() {
+                console.log('Iniciando nuevo juego...');
+                
                 messageEl.textContent = 'Generando puzzle...';
-                messageEl.className = 'message';
+                messageEl.className = 'message info';
                 
                 // Reiniciar variables
                 board = Array(size).fill().map(() => Array(size).fill(0));
@@ -942,7 +1135,7 @@
                 verificationList.innerHTML = '';
                 startTimer();
                 annotationMode = false;
-                annotateBtn.style.backgroundColor = '#9b59b6'; // Resetear el botón de anotación
+                annotateBtn.classList.remove('active');
                 
                 // Retrasamos para permitir que se muestre el mensaje
                 setTimeout(() => {
@@ -971,6 +1164,8 @@
                     };
                     
                     addVerification(`Nuevo juego: ${size}x${size}, dificultad ${difficultyMap[difficulty]}`, 'success');
+                    
+                    console.log('Juego iniciado correctamente');
                 }, 100);
             }
 
@@ -1299,7 +1494,7 @@
                     fontSize = 1.5;
                     labelFontSize = 0.7;
                 } else if (size === 9) {
-                    cellSize = 42;
+                    cellSize = 40;
                     fontSize = 1.2;
                     labelFontSize = 0.6;
                 } else {
@@ -1308,8 +1503,22 @@
                     labelFontSize = 0.65;
                 }
                 
+                // Ajustar para móviles
+                if (window.innerWidth <= 600) {
+                    cellSize = size <= 6 ? 40 : 35;
+                    fontSize = size <= 6 ? 1.2 : 1;
+                    labelFontSize = size <= 6 ? 0.5 : 0.4;
+                }
+                
+                if (window.innerWidth <= 400) {
+                    cellSize = size <= 6 ? 30 : 25;
+                    fontSize = size <= 6 ? 0.9 : 0.8;
+                    labelFontSize = size <= 6 ? 0.4 : 0.3;
+                }
+                
                 // Configurar grid
                 calcudokuEl.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
+                calcudokuEl.style.gridTemplateRows = `repeat(${size}, ${cellSize}px)`;
                 
                 // Crear celdas
                 for (let row = 0; row < size; row++) {
@@ -1320,12 +1529,6 @@
                         cell.dataset.col = col;
                         cell.style.width = cellSize + 'px';
                         cell.style.height = cellSize + 'px';
-                        
-                        // Bordes gruesos para cuadrícula
-                        if (row === 0) cell.classList.add('thick-border-top');
-                        if (row === size - 1) cell.classList.add('thick-border-bottom');
-                        if (col === 0) cell.classList.add('thick-border-left');
-                        if (col === size - 1) cell.classList.add('thick-border-right');
                         
                         // Input para celda
                         const input = document.createElement('input');
@@ -1433,8 +1636,12 @@
                 for (let i = 1; i <= size; i++) {
                     const btn = document.createElement('button');
                     btn.className = 'number-btn';
+                    btn.type = 'button';
                     btn.textContent = i;
-                    btn.addEventListener('click', function() {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
                         if (selectedCell) {
                             const [row, col] = selectedCell;
                             
@@ -1464,8 +1671,12 @@
                 // Botón borrar
                 const deleteBtn = document.createElement('button');
                 deleteBtn.className = 'number-btn delete-btn';
+                deleteBtn.type = 'button';
                 deleteBtn.textContent = '⌫';
-                deleteBtn.addEventListener('click', function() {
+                deleteBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
                     if (selectedCell) {
                         const [row, col] = selectedCell;
                         
@@ -1747,6 +1958,11 @@
                         nextCell.click();
                     }
                 }
+            });
+            
+            // Detectar cambio de tamaño de pantalla para ajustar tablero
+            window.addEventListener('resize', function() {
+                renderBoard();
             });
         });
     </script>
