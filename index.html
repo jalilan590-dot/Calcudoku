@@ -380,6 +380,78 @@
             background-color: #c0392b;
         }
         
+        /* Modal de confirmación personalizado */
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .confirm-modal.show {
+            display: flex;
+        }
+        
+        .confirm-dialog {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 90%;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .confirm-dialog h3 {
+            margin-top: 0;
+            color: #e74c3c;
+            text-align: center;
+        }
+        
+        .confirm-dialog p {
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .confirm-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .confirm-buttons button {
+            flex: 1;
+            padding: 12px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .confirm-yes {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .confirm-yes:hover {
+            background-color: #c0392b;
+        }
+        
+        .confirm-no {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .confirm-no:hover {
+            background-color: #7f8c8d;
+        }
+        
         /* Estilos para dispositivos móviles */
         @media (max-width: 600px) {
             body {
@@ -553,6 +625,18 @@
     <!-- Link oculto para descarga -->
     <a id="download-link" download="calcudoku.png"></a>
 
+    <!-- Modal de confirmación personalizado -->
+    <div id="confirm-modal" class="confirm-modal">
+        <div class="confirm-dialog">
+            <h3>⚠️ Confirmar borrado</h3>
+            <p id="confirm-message">¿Estás seguro de que quieres borrar todas las celdas?</p>
+            <div class="confirm-buttons">
+                <button id="confirm-no" type="button" class="confirm-no">No, cancelar</button>
+                <button id="confirm-yes" type="button" class="confirm-yes">Sí, borrar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -607,6 +691,10 @@
             const closeSolutionBtn = document.getElementById('close-solution');
             const downloadSolutionBtn = document.getElementById('download-solution');
             const downloadLink = document.getElementById('download-link');
+            const confirmModal = document.getElementById('confirm-modal');
+            const confirmMessage = document.getElementById('confirm-message');
+            const confirmYesBtn = document.getElementById('confirm-yes');
+            const confirmNoBtn = document.getElementById('confirm-no');
 
             // Iniciar juego después de introducir nombre
             startGameBtn.addEventListener('click', function(e) {
@@ -712,57 +800,119 @@
                 }
             });
 
+            // Funciones para el modal de confirmación
+            let currentConfirmCallback = null;
+            
+            function showConfirmModal(message, onConfirm) {
+                confirmMessage.textContent = message;
+                confirmModal.classList.add('show');
+                currentConfirmCallback = onConfirm;
+            }
+            
+            // Event listeners para los botones del modal
+            confirmYesBtn.addEventListener('click', function() {
+                confirmModal.classList.remove('show');
+                if (currentConfirmCallback) {
+                    currentConfirmCallback();
+                    currentConfirmCallback = null;
+                }
+            });
+            
+            confirmNoBtn.addEventListener('click', function() {
+                confirmModal.classList.remove('show');
+                currentConfirmCallback = null;
+                messageEl.textContent = 'Borrado cancelado.';
+                messageEl.className = 'message info';
+                console.log('Usuario canceló el borrado desde el modal');
+            });
+            
+            // Cerrar al hacer clic fuera del diálogo
+            confirmModal.addEventListener('click', function(e) {
+                if (e.target === confirmModal) {
+                    confirmModal.classList.remove('show');
+                    currentConfirmCallback = null;
+                    messageEl.textContent = 'Borrado cancelado.';
+                    messageEl.className = 'message info';
+                }
+            });
+
             // Función para borrar todas las celdas (excepto las prefijadas)
             function clearAllCells() {
                 console.log('Ejecutando clearAllCells()');
                 console.log('Celdas prefijadas:', prefilledCells);
                 
-                let count = 0;
-                
-                // Enfoque directo: iterar por todas las celdas del tablero
+                // Contar cuántas celdas hay para borrar
+                let cellsToClear = 0;
                 for (let row = 0; row < size; row++) {
                     for (let col = 0; col < size; col++) {
-                        // Verificar si es una celda prefilled
                         const isPrefilled = prefilledCells.some(([r, c]) => r === row && c === col);
-                        
                         if (!isPrefilled && board[row][col] !== 0) {
-                            console.log(`Borrando celda [${row},${col}] con valor ${board[row][col]}`);
-                            
-                            // Buscar el input correspondiente
-                            const input = document.querySelector(`.cell-input[data-row="${row}"][data-col="${col}"]`);
-                            
-                            if (input) {
-                                input.value = '';
-                                input.classList.remove('annotation');
-                                console.log(`Input encontrado y limpiado para [${row},${col}]`);
-                            } else {
-                                console.error(`No se encontró input para [${row},${col}]`);
-                            }
-                            
-                            // Actualizar el tablero interno
-                            board[row][col] = 0;
-                            
-                            // Eliminar de anotaciones si existe
-                            delete cellAnnotations[`${row},${col}`];
-                            
-                            count++;
+                            cellsToClear++;
                         }
                     }
                 }
                 
-                console.log(`Total de celdas borradas: ${count}`);
-                
-                // Mensaje
-                if (count > 0) {
-                    messageEl.textContent = `Se han borrado ${count} celdas.`;
-                    addVerification(`${count} celdas borradas`, 'info');
-                } else {
-                    messageEl.textContent = 'No había celdas para borrar.';
+                if (cellsToClear === 0) {
+                    messageEl.textContent = 'No hay celdas para borrar.';
+                    messageEl.className = 'message info';
+                    return;
                 }
                 
-                messageEl.className = 'message info';
-                
-                console.log('clearAllCells() completada exitosamente');
+                // Mostrar modal de confirmación
+                showConfirmModal(
+                    `¿Estás seguro de que quieres borrar ${cellsToClear} celda${cellsToClear > 1 ? 's' : ''}?`,
+                    function() {
+                        // Esta función se ejecuta cuando el usuario confirma
+                        console.log('Usuario confirmó el borrado desde el modal');
+                        
+                        let count = 0;
+                        
+                        // Enfoque directo: iterar por todas las celdas del tablero
+                        for (let row = 0; row < size; row++) {
+                            for (let col = 0; col < size; col++) {
+                                // Verificar si es una celda prefilled
+                                const isPrefilled = prefilledCells.some(([r, c]) => r === row && c === col);
+                                
+                                if (!isPrefilled && board[row][col] !== 0) {
+                                    console.log(`Borrando celda [${row},${col}] con valor ${board[row][col]}`);
+                                    
+                                    // Buscar el input correspondiente
+                                    const input = document.querySelector(`.cell-input[data-row="${row}"][data-col="${col}"]`);
+                                    
+                                    if (input) {
+                                        input.value = '';
+                                        input.classList.remove('annotation');
+                                        console.log(`Input encontrado y limpiado para [${row},${col}]`);
+                                    } else {
+                                        console.error(`No se encontró input para [${row},${col}]`);
+                                    }
+                                    
+                                    // Actualizar el tablero interno
+                                    board[row][col] = 0;
+                                    
+                                    // Eliminar de anotaciones si existe
+                                    delete cellAnnotations[`${row},${col}`];
+                                    
+                                    count++;
+                                }
+                            }
+                        }
+                        
+                        console.log(`Total de celdas borradas: ${count}`);
+                        
+                        // Mensaje
+                        if (count > 0) {
+                            messageEl.textContent = `Se han borrado ${count} celdas.`;
+                            addVerification(`${count} celdas borradas`, 'info');
+                        } else {
+                            messageEl.textContent = 'No había celdas para borrar.';
+                        }
+                        
+                        messageEl.className = 'message info';
+                        
+                        console.log('clearAllCells() completada exitosamente');
+                    }
+                );
             }
             
             // Función para borrar todas las anotaciones
@@ -1540,11 +1690,19 @@
                         input.dataset.col = col;
                         input.style.fontSize = fontSize + 'em';
                         
-                        // Pre-rellenar valor para celdas fijas
+                        // Pre-rellenar valor para celdas fijas y restaurar valores del usuario
                         const isPrefilled = prefilledCells.some(([r, c]) => r === row && c === col);
                         if (isPrefilled) {
                             input.value = board[row][col];
                             input.classList.add('prefilled');
+                        } else if (board[row][col] !== 0) {
+                            // Restaurar el valor que el usuario había escrito
+                            input.value = board[row][col];
+                            
+                            // Restaurar si era una anotación
+                            if (cellAnnotations[`${row},${col}`]) {
+                                input.classList.add('annotation');
+                            }
                         }
                         
                         // Click en celda
@@ -1961,8 +2119,14 @@
             });
             
             // Detectar cambio de tamaño de pantalla para ajustar tablero
+            // Usar debounce para evitar múltiples llamadas durante zoom/resize
+            let resizeTimeout;
             window.addEventListener('resize', function() {
-                renderBoard();
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
+                    console.log('Ajustando tablero por cambio de tamaño');
+                    renderBoard();
+                }, 250); // Esperar 250ms después del último resize
             });
         });
     </script>
